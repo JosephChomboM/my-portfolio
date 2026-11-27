@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import { Nav } from "./site/Nav";
 import { Hero } from "./site/Hero";
 import { Glance, Systems, Practice, Path, Contact, Footer } from "./site/Sections";
@@ -49,6 +50,7 @@ export default function App() {
         </main>
       )}
       <Footer theme={theme} onToggleTheme={toggleTheme} />
+      <Analytics />
     </>
   );
 }
