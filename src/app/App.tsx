@@ -1,10 +1,18 @@
 import { useEffect, useRef } from "react";
-import { Analytics } from "@vercel/analytics/react";
+import { Analytics, type BeforeSendEvent } from "@vercel/analytics/react";
 import { Nav } from "./site/Nav";
 import { Hero } from "./site/Hero";
 import { Glance, Systems, Practice, Path, Contact, Footer } from "./site/Sections";
 import { CaseStudy } from "./site/CaseStudy";
 import { scrollToTarget, useRoute, useTheme } from "./site/hooks";
+
+// Opening the site once with ?notrack stops this browser's visits being counted; ?track undoes it.
+const params = new URLSearchParams(window.location.search);
+if (params.has("notrack")) localStorage.setItem("va-disable", "1");
+if (params.has("track")) localStorage.removeItem("va-disable");
+
+const skipOwnVisits = (event: BeforeSendEvent) =>
+  localStorage.getItem("va-disable") ? null : event;
 
 export default function App() {
   const route = useRoute();
@@ -50,7 +58,7 @@ export default function App() {
         </main>
       )}
       <Footer theme={theme} onToggleTheme={toggleTheme} />
-      <Analytics />
+      <Analytics beforeSend={skipOwnVisits} />
     </>
   );
 }
